@@ -1,6 +1,6 @@
 # Letopis Laravel SDK
 
-[![CI](https://github.com/max-trifonov/letopis-laravel/actions/workflows/ci.yml/badge.svg)](https://github.com/max-trifonov/letopis-laravel/actions/workflows/ci.yml)
+[![CI](https://github.com/max-trifonov/letopis-laravel-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/max-trifonov/letopis-laravel-sdk/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Packagist](https://img.shields.io/packagist/v/letopis/laravel-sdk.svg)](https://packagist.org/packages/letopis/laravel-sdk)
 

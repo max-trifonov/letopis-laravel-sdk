@@ -12,8 +12,8 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/max-trifonov/letopis-laravel/issues",
-        "source": "https://github.com/max-trifonov/letopis-laravel"
+        "issues": "https://github.com/max-trifonov/letopis-laravel-sdk/issues",
+        "source": "https://github.com/max-trifonov/letopis-laravel-sdk"
     },
     "require": {
         "php": "^8.2",
