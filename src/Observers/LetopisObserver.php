@@ -22,6 +22,41 @@ class LetopisObserver
         $this->afterCommit = (bool) ($config['after_commit'] ?? true);
     }
 
+    /**
+     * Wire created/updated/deleted listeners for $modelClass straight to this
+     * observer instance.
+     *
+     * Not done via Model::observe(): that method keeps only the observer's
+     * class name and re-resolves it through the container on every event,
+     * which loses the per-model $config closures built by the caller (and
+     * fails outright, since LetopisObserver's constructor isn't
+     * container-resolvable). Registering closures instead preserves the
+     * instance and lets us replicate Laravel's own after-commit deferral.
+     */
+    public static function register(string $modelClass, self $observer): void
+    {
+        foreach (['created', 'updated', 'deleted'] as $event) {
+            $modelClass::$event(function (Model $model) use ($observer, $event) {
+                $observer->handle($event, $model);
+            });
+        }
+    }
+
+    /**
+     * Run (or defer until the enclosing transaction commits) one lifecycle hook.
+     */
+    public function handle(string $event, Model $model): void
+    {
+        $run = fn () => $this->$event($model);
+
+        if ($this->afterCommit && app()->bound('db.transactions')) {
+            app('db.transactions')->addCallback($run);
+            return;
+        }
+
+        $run();
+    }
+
     // -------------------------------------------------------------------------
     // Eloquent event hooks
     // -------------------------------------------------------------------------

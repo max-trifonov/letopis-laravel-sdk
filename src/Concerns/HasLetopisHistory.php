@@ -37,7 +37,7 @@ trait HasLetopisHistory
             'after_commit' => true,
         ]);
 
-        static::observe($observer);
+        LetopisObserver::register(static::class, $observer);
     }
 
     // -------------------------------------------------------------------------

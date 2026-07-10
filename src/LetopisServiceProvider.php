@@ -49,7 +49,7 @@ class LetopisServiceProvider extends ServiceProvider
                 $config['collection'] = fn($m) => $m->getTable();
             }
 
-            $modelClass::observe(new LetopisObserver($manager, $config));
+            LetopisObserver::register($modelClass, new LetopisObserver($manager, $config));
         }
     }
 }
